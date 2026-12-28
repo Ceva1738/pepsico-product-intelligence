@@ -138,11 +138,3 @@ docs/                          Runbook, data dictionary, case study, test eviden
 ## Data provenance and license
 
 Dataset: **PepsiCo products Details: 180+ products**, by Shivam Maurya (`mauryansshivam`) on [Kaggle](https://www.kaggle.com/mauryansshivam). The [original dataset](https://www.kaggle.com/datasets/mauryansshivam/pepsico-products-details-180-products) is listed under **CC0: Public Domain** on Kaggle (confirmed from the supplied data card and Kaggle dataset API metadata). See [source details](docs/data_dictionary.md). This portfolio project is independent and not affiliated with or endorsed by PepsiCo. No internal employee or company data is used.
-
-## Engineering decisions and next steps
-
-- Full refresh is appropriate for this small historical snapshot. Incremental ingestion, source tracking, orchestration scheduling and a proper dimensional model are natural next steps for a growing data source.
-- `Product Details` remains the report's flat reporting grain; the aggregated views are deliberately not joined to it in Power BI.
-- New database tables have validation constraints; older tables are preserved without automatic destructive migrations.
-- Security: use a dedicated read-only Power BI role, rotate any exposed credentials, and never commit .env or cached/local connection metadata. Run the optional role setup in the runbook.
-- Keep only appropriately licensed, publicly documented historical data in the repository; do not treat the report as a current operating-performance dashboard.

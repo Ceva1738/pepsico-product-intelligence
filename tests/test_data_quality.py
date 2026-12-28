@@ -89,7 +89,8 @@ def test_case_insensitive_product_name_count(clean_df):
     assert clean_df["product_name"].str.lower().nunique() == 187
 
 def test_normalized_category_counts(raw_df, clean_df):
-    assert raw_df["category"].nunique() == 26
+    from src.transform_data import normalize_columns
+    assert normalize_columns(raw_df)["category"].nunique() == 26
     assert clean_df["category"].nunique() == 23
     counts = clean_df["category"].value_counts()
     assert counts["Fruit Juice"] == 5

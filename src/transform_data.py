@@ -17,6 +17,10 @@ LOGGER = logging.getLogger(__name__)
 COLUMNS = ["product_name", "year_launched", "status", "region_served", "category", "ownership"]
 TEXT_COLUMNS = [c for c in COLUMNS if c != "year_launched"]
 VALID_STATUSES = {"Active", "Discontinued"}
+# Explicit synonym mapping; preserve unrelated product subcategories.
+CATEGORY_MAP = {"Juices": "Fruit Juice", "Fruit Juices": "Fruit Juice",
+                "Bottled Water": "Water"}
+
 MIN_YEAR, MAX_YEAR = 1800, 2021  # Historical source snapshot, not a live feed.
 
 
@@ -50,7 +54,9 @@ def transform(frame: pd.DataFrame) -> pd.DataFrame:
     if not years.between(MIN_YEAR, MAX_YEAR).all() or not years.mod(1).eq(0).all():
         raise ValueError(f"Launch years must be whole numbers between {MIN_YEAR} and {MAX_YEAR}.")
     clean["year_launched"] = years.astype("int64")
-    # Distinct rows, not distinct names: retain valid multi-region product entries.
+    # Normalize known aliases only; the extract/raw table retains the source labels.
+    clean["category"] = clean["category"].replace(CATEGORY_MAP)
+    # Distinct normalized rows, not distinct names: retain multi-region entries.
     return clean.drop_duplicates().reset_index(drop=True)
 
 

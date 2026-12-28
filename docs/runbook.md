@@ -13,7 +13,7 @@ python -m src.run_pipeline
 RUN_DB_TESTS=1 python -m pytest -m "not mutation" -v
 ```
 
-Expect 34 passing tests against the working project database. The three mutation tests are deliberately excluded. To run all 37, use a separate disposable `data_analytics_test` database and explicitly set `DB_NAME`, `RUN_DB_TESTS=1` and `RUN_MUTATION_TESTS=1`.
+Expect 38 passing tests against the working project database. The three mutation tests are deliberately excluded. To run all 41, use a separate disposable `data_analytics_test` database and explicitly set `DB_NAME`, `RUN_DB_TESTS=1` and `RUN_MUTATION_TESTS=1`.
 
 Shell environment values take precedence over `.env`.
 

@@ -95,7 +95,7 @@ def test_portfolio_summary(engine):
         assert result["unique_products"] == 187
         assert result["active_records"] == 154
         assert result["discontinued_records"] == 37
-        assert result["total_categories"] == 26
+        assert result["total_categories"] == 23
         assert result["total_regions"] == 15
 
         assert float(
@@ -113,3 +113,15 @@ def test_loaded_records_match_csv(engine):
             # Table and column identifiers are fixed, not user input.
             records = conn.execute(text(f"SELECT {', '.join(COLUMNS)} FROM {schema}.pepsico_products"))
             assert Counter(tuple(row) for row in records) == Counter(frame.itertuples(index=False, name=None))
+
+def test_category_summary_normalized(engine):
+    with engine.connect() as conn:
+        rows = conn.execute(text(
+            "SELECT category, total_records, discontinued_records FROM analytics.category_summary"
+        )).fetchall()
+    counts = {r[0]: (r[1], r[2]) for r in rows}
+    assert len(counts) == 23
+    assert counts["Fruit Juice"] == (5, 3)
+    assert counts["Water"] == (10, 4)
+    assert counts["Sports Drink"] == (11, 7)
+    assert not {"Juices", "Fruit Juices", "Bottled Water"} & counts.keys()

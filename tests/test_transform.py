@@ -54,3 +54,23 @@ def test_processed_file_atomic_replacement(example, tmp_path):
     write_processed(transform(example), path)
     assert pd.read_csv(path).loc[0, "product_name"] == "Sample"
     assert sorted(x.name for x in tmp_path.iterdir()) == ["processed.csv"]
+
+def test_category_aliases_are_normalized(example):
+    labels = ["Juices", "Fruit Juice", "Fruit Juices", "Bottled Water", "Water",
+              "Flavored Water", "Sparkling Water", "Sparkling Juice"]
+    frame = pd.concat([example.assign(product_name=f"Product {i}", category=label)
+                       for i, label in enumerate(labels)], ignore_index=True)
+    assert transform(frame)["category"].tolist() == [
+        "Fruit Juice", "Fruit Juice", "Fruit Juice", "Water", "Water",
+        "Flavored Water", "Sparkling Water", "Sparkling Juice"]
+    assert frame["category"].tolist() == labels
+
+
+def test_category_alias_duplicates_keep_distinct_regions(example):
+    left = example.assign(category="Juices")
+    right = example.assign(category="Fruit Juices")
+    other = right.assign(region_served="Mexico")
+    result = transform(pd.concat([left, right, other], ignore_index=True))
+    assert len(result) == 2
+    assert set(result["region_served"]) == {"Worldwide", "Mexico"}
+    assert set(result["category"]) == {"Fruit Juice"}

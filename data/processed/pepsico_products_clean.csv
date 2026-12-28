@@ -10,7 +10,7 @@ Quaker Oats,1877,Active,Worldwide,Food,PepsiCo
 Cheetos,1948,Active,Worldwide,Snack,Frito-Lay (PepsiCo)
 Ruffles,1958,Active,Worldwide,Snack,Frito-Lay (PepsiCo)
 Mirinda,1959,Active,Worldwide,Fruit Flavored,PepsiCo
-Aquafina,1994,Active,Worldwide,Bottled Water,PepsiCo
+Aquafina,1994,Active,Worldwide,Water,PepsiCo
 Brisk,1991,Active,Worldwide,Iced Tea,PepsiCo
 Lipton (Ready-to-Drink),1991,Active,Worldwide,Iced Tea,PepsiCo (partnership)
 Rice-A-Roni,1958,Active,North America,Food,PepsiCo
@@ -52,9 +52,9 @@ SoBe,1996,Active,North America,Beverages,PepsiCo
 Propel Fitness Water,2000,Discontinued,North America,Water,PepsiCo
 AMP Energy,2001,Active,North America,Energy Drink,PepsiCo
 Bubly,2018,Active,North America,Sparkling Water,PepsiCo
-Lifewtr,2017,Active,North America,Bottled Water,PepsiCo
+Lifewtr,2017,Active,North America,Water,PepsiCo
 Rockstar Energy Drink,2001,Active,North America,Energy Drink,PepsiCo
-Dole,2018,Active,North America,Juices,PepsiCo
+Dole,2018,Active,North America,Fruit Juice,PepsiCo
 Izze Fusions,2017,Discontinued,North America,Sparkling Juice,PepsiCo
 Sabritones,1966,Active,Mexico,Snack,Sabritas (PepsiCo)
 Sabritas,1943,Active,Mexico,Snack,PepsiCo
@@ -141,7 +141,7 @@ SoBe Life Water,2011,Discontinued,North America,Water,PepsiCo
 SoBe Pure Rush,2008,Discontinued,North America,Energy Drink,PepsiCo
 Lipton Brisk+,2020,Active,North America,Iced Tea,PepsiCo (partnership)
 Aquafina Alive,2009,Discontinued,North America,Flavored Water,PepsiCo
-Tropicana Essentials,2009,Discontinued,North America,Fruit Juices,Tropicana (PepsiCo)
+Tropicana Essentials,2009,Discontinued,North America,Fruit Juice,Tropicana (PepsiCo)
 No Fear Energy,2005,Discontinued,North America,Energy Drink,PepsiCo
 Manzanita Sol Tamarindo,2020,Active,Mexico,Apple Soda,PepsiCo (partial)
 Manzanita Sol Piña,2020,Active,Mexico,Apple Soda,PepsiCo (partial)
@@ -169,7 +169,7 @@ Tazo Tea,1999,Active,North America,Beverages,PepsiCo (partial)
 Ocean Spray PACt Cranberry,2014,Discontinued,North America,Fruit Juice,PepsiCo (partnership)
 Bubly Sparkling Water,2018,Active,North America,Sparkling Water,PepsiCo
 Aquafina Sparkling,2016,Discontinued,North America,Sparkling Water,PepsiCo
-Dole Juice,2018,Active,North America,Juices,PepsiCo
+Dole Juice,2018,Active,North America,Fruit Juice,PepsiCo
 Sabritas Salt & Lime,1999,Active,Mexico,Snack,PepsiCo (partial)
 Sabra Hummus,1986,Active,North America,Food,PepsiCo (partial)
 Naked Protein Juice,2012,Active,North America,Beverages,PepsiCo (partial)

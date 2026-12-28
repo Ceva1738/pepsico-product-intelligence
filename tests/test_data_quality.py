@@ -87,3 +87,13 @@ def test_processed_reproduces_source(raw_df, clean_df):
 def test_case_insensitive_product_name_count(clean_df):
     # Match the report's case-insensitive DISTINCTCOUNT while preserving all records.
     assert clean_df["product_name"].str.lower().nunique() == 187
+
+def test_normalized_category_counts(raw_df, clean_df):
+    assert raw_df["category"].nunique() == 26
+    assert clean_df["category"].nunique() == 23
+    counts = clean_df["category"].value_counts()
+    assert counts["Fruit Juice"] == 5
+    assert counts["Water"] == 10
+    assert not {"Juices", "Fruit Juices", "Bottled Water"} & set(counts.index)
+    assert counts["Sports Drink"] == 11
+    assert counts["Snack"] == 89

@@ -1,0 +1,6 @@
+# Direct dependencies; pinned to versions used for portfolio validation.
+pandas==2.3.3
+SQLAlchemy==2.0.59
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
+pytest==9.2.0

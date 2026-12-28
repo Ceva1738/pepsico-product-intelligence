@@ -1,0 +1,57 @@
+name: ETL and PostgreSQL tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ephemeral_ci_only
+          POSTGRES_DB: data_analytics_test
+        ports:
+          - "55432:5432"
+        options: >-
+          --health-cmd "pg_isready -U ci -d data_analytics_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DB_USER: ci
+      DB_PASSWORD: ephemeral_ci_only
+      DB_HOST: localhost
+      DB_PORT: "55432"
+      DB_NAME: data_analytics_test
+      RUN_DB_TESTS: "1"
+      RUN_MUTATION_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Initialize and refresh fresh PostgreSQL database
+        run: python -m src.run_pipeline
+      - name: Run all tests
+        run: python -m pytest -v
+      - name: Save pipeline logs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: pipeline-logs
+          path: logs/
+          if-no-files-found: ignore

@@ -103,7 +103,7 @@ RUN_DB_TESTS=1 python -m pytest -m "not mutation" -v
 
 The first command runs 30 CSV, transform and orchestration tests. The second runs those plus 8 read-only database integration tests after the pipeline has successfully loaded PostgreSQL. Three additional mutation/permission tests require a disposable database ending in `_test` and both `RUN_DB_TESTS=1` and `RUN_MUTATION_TESTS=1`.
 
-The GitHub Actions workflow starts an isolated PostgreSQL service, runs the pipeline and executes all 41 tests, including four new category checks. The [December 28, 2026 verified run](https://github.com/Ceva1738/pepsico-product-intelligence/actions/runs/52337910973) passed all 37 tests in the prior suite. The status badge above reports the latest run for the expanded suite.
+The GitHub Actions workflow starts an isolated PostgreSQL service, runs the pipeline and executes all 41 tests, including four new category checks. The [December 28, 2026 verified run](https://github.com/Ceva1738/pepsico-product-intelligence/actions/runs/52337910973) passed all 37 tests in the prior suite. The [category-normalization regression run](https://github.com/Ceva1738/pepsico-product-intelligence/actions/runs/52376064314) passed all 41 tests on December 28, 2026. The status badge above reports the latest run.
 
 ## Report
 

@@ -21,7 +21,7 @@
 - Implemented a transactional full refresh with schema initialization, count reconciliation, rotating logs and 41 automated tests covering data quality, PostgreSQL integration, rollback and read-only access.
 - Configured a GitHub Actions workflow to provision an isolated PostgreSQL service and run end-to-end pipeline and regression checks on repository changes.
 
-All 37 tests passed in the [verified December 28, 2026 GitHub Actions run](https://github.com/Ceva1738/pepsico-product-intelligence/actions/runs/52337910973); the expanded suite contains 41 tests and the Actions tab shows its current status. This project used publicly available historical data and is not official PepsiCo work.
+All 37 tests passed in the [verified December 28, 2026 GitHub Actions run](https://github.com/Ceva1738/pepsico-product-intelligence/actions/runs/52337910973); the expanded 41-test suite also passed in the [category-normalization regression run](https://github.com/Ceva1738/pepsico-product-intelligence/actions/runs/52376064314). This project used publicly available historical data and is not official PepsiCo work.
 
 ## From counts to a business question
 
